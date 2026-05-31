@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>The Watcher</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:white;
+    font-family:Arial;
+    overflow:hidden;
+}
+
+#room{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+    cursor:pointer;
+}
+
+#message{
+    position:absolute;
+    top:20px;
+    width:100%;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div id="message">
+Click the room. Don't turn around...
+</div>
+
+<div id="room">🏚️</div>
+
+<script>
+let stage = 0;
+
+const room = document.getElementById("room");
+const msg = document.getElementById("message");
+
+room.onclick = () => {
+
+    stage++;
+
+    if(stage === 1){
+        room.innerHTML = "🏚️";
+        msg.innerText = "You hear footsteps.";
+    }
+
+    else if(stage === 2){
+        room.innerHTML = "🏚️ 👤";
+        msg.innerText = "Something is standing far away.";
+    }
+
+    else if(stage === 3){
+        room.innerHTML = "🏚️";
+        msg.innerText = "It disappeared.";
+    }
+
+    else if(stage === 4){
+        room.innerHTML = "👤";
+        msg.innerText = "It's closer now.";
+    }
+
+    else if(stage === 5){
+        room.style.background = "darkred";
+        room.innerHTML = "👁️";
+        msg.innerText = "IT SEES YOU";
+    }
+
+    else if(stage === 6){
+        room.innerHTML = "💀";
+        msg.innerText = "GAME OVER";
+    }
+};
+</script>
+
+</body>
+</html>
